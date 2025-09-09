@@ -1,0 +1,327 @@
+GNN+ Experimental Framework
+======================================================================
+This framework allows you to:
+1. Run experiments on individual datasets
+2. Compare different GNN+ variants
+3. Perform ablation studies
+4. Benchmark across multiple datasets
+
+Example 1: Single experiment on MUTAG
+
+Running experiment: MUTAG with GCN+
+============================================================
+Downloading https://www.chrsmrrs.com/graphkerneldatasets/MUTAG.zip
+Processing...
+Done!
+/usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Dataset info:
+  - Number of graphs: 188
+  - Node features: 7
+  - Edge features: 4
+  - Classes: 2
+  - Task type: classification
+Using device: cpu
+
+Run 1/2
+------------------------------
+Model parameters: 88,930
+Epoch 0: Train Loss: 0.6250, Val Loss: 0.6967, Val Acc: 0.5000
+Epoch 50: Train Loss: 0.0971, Val Loss: 0.6222, Val Acc: 0.8889
+Epoch 100: Train Loss: 0.0488, Val Loss: 0.5276, Val Acc: 0.8333
+Epoch 150: Train Loss: 0.0188, Val Loss: 0.9953, Val Acc: 0.7778
+Test Accuracy: 0.8500
+
+Run 2/2
+------------------------------
+Model parameters: 88,930
+/usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.6025, Val Loss: 0.6994, Val Acc: 0.5000
+Epoch 50: Train Loss: 0.1480, Val Loss: 0.9140, Val Acc: 0.7778
+Epoch 100: Train Loss: 0.0851, Val Loss: 1.0750, Val Acc: 0.8333
+Epoch 150: Train Loss: 0.0170, Val Loss: 0.6316, Val Acc: 0.8333
+Test Accuracy: 0.9500
+
+Final Results (2 runs):
+========================================
+Accuracy: 0.9000 ± 0.0500
+Best run: 0.9500
+
+Example 2: Compare GNN variants on MUTAG
+
+Comparing GNN+ variants on MUTAG
+============================================================
+
+Testing GCN+...
+
+Running experiment: MUTAG with GCN+
+============================================================
+Dataset info:
+  - Number of graphs: 188
+  - Node features: 7
+  - Edge features: 4
+  - Classes: 2
+  - Task type: classification
+Using device: cpu
+
+Run 1/2
+------------------------------
+Model parameters: 88,930
+/usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.6250, Val Loss: 0.6967, Val Acc: 0.5000
+Epoch 50: Train Loss: 0.0971, Val Loss: 0.6222, Val Acc: 0.8889
+Epoch 100: Train Loss: 0.0488, Val Loss: 0.5276, Val Acc: 0.8333
+Epoch 150: Train Loss: 0.0188, Val Loss: 0.9953, Val Acc: 0.7778
+Test Accuracy: 0.8500
+
+Run 2/2
+------------------------------
+Model parameters: 88,930
+/usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.6025, Val Loss: 0.6994, Val Acc: 0.5000
+Epoch 50: Train Loss: 0.1480, Val Loss: 0.9140, Val Acc: 0.7778
+Epoch 100: Train Loss: 0.0851, Val Loss: 1.0750, Val Acc: 0.8333
+Epoch 150: Train Loss: 0.0170, Val Loss: 0.6316, Val Acc: 0.8333
+Test Accuracy: 0.9500
+
+Final Results (2 runs):
+========================================
+Accuracy: 0.9000 ± 0.0500
+Best run: 0.9500
+
+Testing GIN+...
+
+Running experiment: MUTAG with GIN+
+============================================================
+Dataset info:
+  - Number of graphs: 188
+  - Node features: 7
+  - Edge features: 4
+  - Classes: 2
+  - Task type: classification
+Using device: cpu
+
+Run 1/2
+------------------------------
+Model parameters: 138,594
+/usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.6427, Val Loss: 0.6866, Val Acc: 0.5000
+Epoch 50: Train Loss: 0.0979, Val Loss: 1.1156, Val Acc: 0.7778
+Epoch 100: Train Loss: 0.0931, Val Loss: 2.1398, Val Acc: 0.6667
+Epoch 150: Train Loss: 0.1732, Val Loss: 1.1166, Val Acc: 0.6667
+Test Accuracy: 0.8500
+
+Run 2/2
+------------------------------
+Model parameters: 138,594
+/usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.6548, Val Loss: 0.6897, Val Acc: 0.5000
+Epoch 50: Train Loss: 0.0879, Val Loss: 1.8772, Val Acc: 0.6667
+Epoch 100: Train Loss: 0.0224, Val Loss: 2.0400, Val Acc: 0.7222
+Epoch 150: Train Loss: 0.0187, Val Loss: 1.0974, Val Acc: 0.7222
+Test Accuracy: 0.9000
+
+Final Results (2 runs):
+========================================
+Accuracy: 0.8750 ± 0.0250
+Best run: 0.9000
+
+Testing GATEDGCN+...
+
+Running experiment: MUTAG with GATEDGCN+
+============================================================
+Dataset info:
+  - Number of graphs: 188
+  - Node features: 7
+  - Edge features: 4
+  - Classes: 2
+  - Task type: classification
+Using device: cpu
+
+Run 1/2
+------------------------------
+Model parameters: 123,234
+/usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.6792, Val Loss: 0.6785, Val Acc: 0.6111
+Epoch 50: Train Loss: 0.0578, Val Loss: 0.8501, Val Acc: 0.8333
+Epoch 100: Train Loss: 0.0465, Val Loss: 1.1146, Val Acc: 0.7778
+Epoch 150: Train Loss: 0.0913, Val Loss: 1.4407, Val Acc: 0.7778
+Test Accuracy: 0.9000
+
+Run 2/2
+------------------------------
+Model parameters: 123,234
+/usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.6409, Val Loss: 0.6744, Val Acc: 0.5000
+Epoch 50: Train Loss: 0.1042, Val Loss: 0.8090, Val Acc: 0.7778
+Epoch 100: Train Loss: 0.0992, Val Loss: 0.8219, Val Acc: 0.8333
+Epoch 150: Train Loss: 0.0230, Val Loss: 0.9711, Val Acc: 0.7778
+Test Accuracy: 0.8500
+
+Final Results (2 runs):
+========================================
+Accuracy: 0.8750 ± 0.0250
+Best run: 0.9000
+
+Comparison Summary for MUTAG:
+==================================================
+GCN+: 0.9000 ± 0.0500
+GIN+: 0.8750 ± 0.0250
+GATEDGCN+: 0.8750 ± 0.0250
+
+Example 3: Ablation study
+
+Ablation Study: MUTAG with GCN
+============================================================
+
+Testing configuration: Full GNN+
+----------------------------------------
+Run 1/2... /usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.6569, Val Loss: 0.6872, Val Acc: 0.5000
+Epoch 50: Train Loss: 0.0788, Val Loss: 0.9745, Val Acc: 0.7778
+Acc: 0.900
+Run 2/2... /usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.6569, Val Loss: 0.6872, Val Acc: 0.5000
+Epoch 50: Train Loss: 0.0788, Val Loss: 0.9745, Val Acc: 0.7778
+Acc: 0.900
+
+Testing configuration: No Normalization
+----------------------------------------
+Run 1/2... /usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.6692, Val Loss: 0.6741, Val Acc: 0.6111
+Epoch 50: Train Loss: 0.1039, Val Loss: 0.6035, Val Acc: 0.8333
+Acc: 0.900
+Run 2/2... /usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.6692, Val Loss: 0.6741, Val Acc: 0.6111
+Epoch 50: Train Loss: 0.1039, Val Loss: 0.6035, Val Acc: 0.8333
+Acc: 0.900
+
+Testing configuration: No Residual
+----------------------------------------
+Run 1/2... /usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.6606, Val Loss: 0.6908, Val Acc: 0.7222
+Epoch 50: Train Loss: 0.0822, Val Loss: 0.6425, Val Acc: 0.8889
+Acc: 0.900
+Run 2/2... /usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.6606, Val Loss: 0.6908, Val Acc: 0.7222
+Epoch 50: Train Loss: 0.0822, Val Loss: 0.6425, Val Acc: 0.8889
+Acc: 0.900
+
+Testing configuration: No FFN
+----------------------------------------
+Run 1/2... /usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.6355, Val Loss: 0.6945, Val Acc: 0.5000
+Epoch 50: Train Loss: 0.0978, Val Loss: 0.4700, Val Acc: 0.8333
+Acc: 0.950
+Run 2/2... /usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.6355, Val Loss: 0.6945, Val Acc: 0.5000
+Epoch 50: Train Loss: 0.0978, Val Loss: 0.4700, Val Acc: 0.8333
+Acc: 0.950
+
+Testing configuration: No PE
+----------------------------------------
+Run 1/2... /usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.7011, Val Loss: 0.6872, Val Acc: 0.5000
+Epoch 50: Train Loss: 0.1411, Val Loss: 0.7362, Val Acc: 0.7222
+Acc: 0.800
+Run 2/2... /usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.7011, Val Loss: 0.6872, Val Acc: 0.5000
+Epoch 50: Train Loss: 0.1411, Val Loss: 0.7362, Val Acc: 0.7222
+Acc: 0.800
+
+Testing configuration: Vanilla GNN
+----------------------------------------
+Run 1/2... Epoch 0: Train Loss: 0.6699, Val Loss: 0.6959, Val Acc: 0.5000
+/usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 50: Train Loss: 0.4928, Val Loss: 0.6315, Val Acc: 0.5556
+Acc: 0.750
+Run 2/2... /usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.6699, Val Loss: 0.6959, Val Acc: 0.5000
+Epoch 50: Train Loss: 0.4928, Val Loss: 0.6315, Val Acc: 0.5556
+Acc: 0.750
+
+Ablation Study Results:
+==================================================
+Full GNN+      : 0.9000 ± 0.0000
+No Normalization: 0.9000 ± 0.0000
+No Residual    : 0.9000 ± 0.0000
+No FFN         : 0.9500 ± 0.0000
+No PE          : 0.8000 ± 0.0000
+Vanilla GNN    : 0.7500 ± 0.0000
+
+Example 4: Multi-dataset benchmark
+
+Benchmarking GCN+ on Multiple Datasets
+======================================================================
+
+==================== MUTAG ====================
+
+Running experiment: MUTAG with GCN+
+============================================================
+Dataset info:
+  - Number of graphs: 188
+  - Node features: 7
+  - Edge features: 4
+  - Classes: 2
+  - Task type: classification
+Using device: cpu
+
+Run 1/1
+------------------------------
+Model parameters: 88,930
+/usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.6250, Val Loss: 0.6967, Val Acc: 0.5000
+Epoch 50: Train Loss: 0.0971, Val Loss: 0.6222, Val Acc: 0.8889
+Epoch 100: Train Loss: 0.0488, Val Loss: 0.5276, Val Acc: 0.8333
+Epoch 150: Train Loss: 0.0188, Val Loss: 0.9953, Val Acc: 0.7778
+Test Accuracy: 0.8500
+
+Final Results (1 runs):
+========================================
+Accuracy: 0.8500 ± 0.0000
+Best run: 0.8500
+
+==================== PROTEINS ====================
+
+Running experiment: PROTEINS with GCN+
+============================================================
+Downloading https://www.chrsmrrs.com/graphkerneldatasets/PROTEINS.zip
+Processing...
+Done!
+Dataset info:
+  - Number of graphs: 1113
+  - Node features: 3
+  - Edge features: 0
+  - Classes: 2
+  - Task type: classification
+Using device: cpu
+
+Run 1/1
+------------------------------
+Model parameters: 87,394
+/usr/local/lib/python3.12/dist-packages/torch_geometric/deprecation.py:26: UserWarning: 'data.DataLoader' is deprecated, use 'loader.DataLoader' instead
+  warnings.warn(out)
+Epoch 0: Train Loss: 0.6060, Val Loss: 0.9190, Val Acc: 0.5766
+Epoch 50: Train Loss: 0.4552, Val Loss: 0.5172, Val Acc: 0.7658
+Epoch 100: Train Loss: 0.3219, Val Loss: 0.6531, Val Acc: 0.6667
+Epoch 150: Train Loss: 0.2076, Val Loss: 0.9809, Val Acc: 0.7117
